@@ -1,0 +1,115 @@
+<section id="publications" class="pub">
+  <div class="pubtrack">
+    <div class="pubpin">
+      <div class="wrap">
+        <div class="pubgrid">
+          <div class="pubcopy">
+            <h2>Research beyond the conference.</h2>
+            <p style="margin-top: 20px">
+              Selected papers will be considered for conference proceedings and
+              associated academic publication channels, subject to peer review,
+              acceptance and applicable publication policies.
+            </p>
+            <div
+              class="pubtabs"
+              role="tablist"
+              aria-label="Publication channels"
+            >
+              <button
+                type="button"
+                role="tab"
+                id="pt1"
+                aria-controls="pubStage"
+                aria-selected="true"
+                tabindex="0"
+                data-t="Conference proceedings"
+                style="--k: 0"
+              >
+                <span class="pn">01</span
+                ><span class="pt"
+                  ><b>Conference proceedings</b
+                  ><small
+                    >Selected papers are gathered into a single Word
+                    file.</small
+                  ></span
+                ><i class="pbar"></i>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="pt2"
+                aria-controls="pubStage"
+                aria-selected="false"
+                tabindex="-1"
+                data-t="Selected research papers"
+                style="--k: 1"
+              >
+                <span class="pn">02</span
+                ><span class="pt"
+                  ><b>Selected research papers</b
+                  ><small
+                    >Standout work considered for associated academic
+                    channels.</small
+                  ></span
+                ><i class="pbar"></i>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="pt3"
+                aria-controls="pubStage"
+                aria-selected="false"
+                tabindex="-1"
+                data-t="Publication partners"
+                style="--k: 2"
+              >
+                <span class="pn">03</span
+                ><span class="pt"
+                  ><b>Publication partners</b
+                  ><small
+                    >Associated publication channels, subject to peer
+                    review.</small
+                  ></span
+                ><i class="pbar"></i>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="pt4"
+                aria-controls="pubStage"
+                aria-selected="false"
+                tabindex="-1"
+                data-t="Digital research archive"
+                style="--k: 3"
+              >
+                <span class="pn">04</span
+                ><span class="pt"
+                  ><b>Digital research archive</b
+                  ><small
+                    >Accepted papers kept discoverable in a digital
+                    archive.</small
+                  ></span
+                ><i class="pbar"></i>
+              </button>
+            </div>
+            <a class="btn sec" href="#publications"
+              >Explore publication guidelines</a
+            >
+          </div>
+          <div
+            class="pubstage"
+            id="pubStage"
+            role="tabpanel"
+            aria-label="Interactive 3D scene of research papers"
+          >
+            <canvas id="pubCanvas"></canvas>
+            <div class="pubcap" aria-live="off">
+              <b>01</b><span>Conference proceedings</span><em></em>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pubhint" aria-hidden="true">Scroll</div>
+    </div>
+  </div>
+</section>

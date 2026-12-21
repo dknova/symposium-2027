@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>
+      Symposium 2027 · International Research &amp; Innovation Conference
+    </title>
+    <meta
+      name="claude:search"
+      content="Conference website for Symposium 2027, an international research and innovation conference in Bengaluru, 18 to 20 March 2027. A 3D hero of a globe built from research paper pages, with gold arcs from world cities converging on Bengaluru, plus a live countdown, followed by themes, call for papers timeline, speakers, programme, registration and venue. Soft lilac, deep indigo and marigold academic editorial look."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"
+    />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/navigation.css" />
+    <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/countdown.css" />
+    <link rel="stylesheet" href="css/timeline.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <nav aria-label="Main" class="nvx">
+  <div class="nvpill">
+    <a class="logo" href="#hero"
+      ><span class="nvmark" aria-hidden="true">S</span
+      ><span>Symposium <b>2027</b></span></a
+    >
+    <ul id="nvList">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#themes">Themes</a></li>
+      <li><a href="#speakers">Speakers</a></li>
+      <li><a href="#cfp">Call for Papers</a></li>
+      <li><a href="#programme">Programme</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#venue">Venue</a></li>
+      <li class="nvmc"><a href="#cfp">Submit Your Paper</a></li>
+      <i class="nvglow" aria-hidden="true"></i>
+    </ul>
+    <a class="btn pri nvcta" href="#cfp">Submit Your Paper</a>
+    <button
+      type="button"
+      class="nvbtn"
+      aria-expanded="false"
+      aria-controls="nvList"
+      aria-label="Menu"
+    >
+      <span></span><span></span>
+    </button>
+    <span class="nvprog" aria-hidden="true"><i></i></span>
+  </div>
+  <script>
+    (function () {
+      var nav = document.querySelector(".nvx");
+      if (!nav) return;
+      var ul = nav.querySelector("ul"),
+        g = nav.querySelector(".nvglow"),
+        btn = nav.querySelector(".nvbtn"),
+        links = [].slice.call(ul.querySelectorAll("li:not(.nvmc) a")),
+        ids = links.map(function (a) {
+          return a.getAttribute("href").slice(1);
+        }),
+        act = -1,
+        tk = 0;
+      function place(a) {
+        if (getComputedStyle(g).display === "none") return;
+        g.style.opacity = 1;
+        g.style.left = a.offsetLeft + "px";
+        g.style.width = a.offsetWidth + "px";
+        links.forEach(function (l) {
+          l.classList.toggle("hl", l === a);
+        });
+      }
+      function rest() {
+        if (act >= 0) place(links[act]);
+        else {
+          g.style.opacity = 0;
+          links.forEach(function (l) {
+            l.classList.remove("hl");
+          });
+        }
+      }
+      function spy() {
+        tk = 0;
+        var y = innerHeight * 0.4,
+          k = -1;
+        ids.forEach(function (id, i) {
+          var e = document.getElementById(id);
+          if (e && e.getBoundingClientRect().top <= y) k = i;
+        });
+        if (k !== act) {
+          act = k;
+          links.forEach(function (l, i) {
+            l.classList.toggle("on", i === k);
+            if (i === k) l.setAttribute("aria-current", "true");
+            else l.removeAttribute("aria-current");
+          });
+          rest();
+        }
+        var h = document.documentElement.scrollHeight - innerHeight;
+        nav.style.setProperty("--p", h > 0 ? Math.min(1, scrollY / h) : 0);
+      }
+      function onS() {
+        if (!tk) tk = requestAnimationFrame(spy);
+      }
+      addEventListener("scroll", onS, { passive: true });
+      addEventListener("resize", function () {
+        rest();
+        onS();
+      });
+      links.forEach(function (l) {
+        l.addEventListener("mouseenter", function () {
+          place(l);
+        });
+        l.addEventListener("focus", function () {
+          place(l);
+        });
+        l.addEventListener("click", function () {
+          nav.classList.remove("open");
+          btn.setAttribute("aria-expanded", "false");
+        });
+      });
+      ul.addEventListener("mouseleave", rest);
+      ul.addEventListener("focusout", rest);
+      btn.addEventListener("click", function () {
+        var o = nav.classList.toggle("open");
+        btn.setAttribute("aria-expanded", o);
+      });
+      ul.querySelector(".nvmc a").addEventListener("click", function () {
+        nav.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+      });
+      addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          nav.classList.remove("open");
+          btn.setAttribute("aria-expanded", "false");
+        }
+      });
+      spy();
+      addEventListener("DOMContentLoaded", onS);
+      addEventListener("load", function () {
+        rest();
+        onS();
+      });
+      if (document.fonts && document.fonts.ready)
+        document.fonts.ready.then(rest);
+    })();
+  </script>
+</nav>
+    <header id="hero">
+  <div class="stick">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="hero-txt">
+      <div class="wrap hero-grid">
+        <h1>
+          <span class="ln" style="--i: 0"><span>Research that</span></span
+          ><span class="ln" style="--i: 1"><span>moves the</span></span
+          ><span class="ln" style="--i: 2"><span>world forward.</span></span>
+        </h1>
+        <p class="intro">
+          Bringing together researchers, academics, innovators and industry
+          leaders to exchange ideas, present discoveries and shape the future of
+          interdisciplinary research.
+        </p>
+        <div class="cta">
+          <a class="btn pri" href="#reg">Register now</a
+          ><a class="btn sec" href="#about">Explore the conference</a>
+        </div>
+        <div class="count" role="timer" aria-label="Time until the conference begins">
+  <div><b id="d">000</b><small>Days</small></div>
+  <div><b id="h">00</b><small>Hours</small></div>
+  <div><b id="m">00</b><small>Minutes</small></div>
+  <div><b id="s">00</b><small>Seconds</small></div>
+</div>
+      </div>
+    </div>
+  </div>
+</header>
+    <main>
+      <section id="about" class="about">
+  <div class="wrap">
+    <p class="eyebrow"><i></i>About the symposium</p>
+    <div class="about-grid">
+      <h2>Ideas become discoveries. <em>Discoveries shape tomorrow.</em></h2>
+      <div class="about-copy">
+        <p class="lead">
+          The International Research &amp; Innovation Conference is a
+          collaborative platform for sharing emerging research, presenting new
+          methods and connecting academic communities across disciplines.
+        </p>
+        <p>
+          Keynotes, technical presentations, panel discussions and workshops
+          make room for the kind of knowledge exchange that moves research
+          forward.
+        </p>
+      </div>
+    </div>
+    <div class="pillars">
+      <article style="--r: -1.4deg">
+        <span class="n">01</span>
+        <h3>Global collaboration</h3>
+        <p>Connect with researchers and institutions worldwide.</p>
+        <i class="lines"></i>
+      </article>
+      <article style="--r: 0.9deg">
+        <span class="n">02</span>
+        <h3>Research excellence</h3>
+        <p>Discover new methods, findings and scientific developments.</p>
+        <i class="lines"></i>
+      </article>
+      <article style="--r: -0.6deg">
+        <span class="n">03</span>
+        <h3>Knowledge exchange</h3>
+        <p>Turn academic discussion into lasting collaboration.</p>
+        <i class="lines"></i>
+      </article>
+    </div>
+  </div>
+</section>
+      <section id="themes">
+  <div class="t-track">
+    <div class="t-sticky">
+      <div class="wrap">
+        <div class="themes-head">
+          <h2>Explore the research frontiers</h2>
+          <p class="t-meta"><b id="tCount">01</b><span>/ 06 tracks</span></p>
+        </div>
+        <div class="themes" id="themeGrid"></div>
+        <p class="t-hint" aria-hidden="true">Scroll to explore the tracks</p>
+      </div>
+    </div>
+  </div>
+</section>
+      <section id="cfp">
+  <div class="cfp-mq" id="cfpMq">
+    <div class="mq-track">
+      <div class="mq-set">
+        <span>Original research papers</span><span>Review papers</span
+        ><span>Technical case studies</span
+        ><span>Interdisciplinary research</span
+        ><span>Emerging technologies</span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap cfp-hero">
+    <div class="cfp-copy">
+      <p class="cfp-eyebrow">Call for papers</p>
+      <h2>Your research deserves an audience.</h2>
+      <p class="lead">
+        We invite original papers, reviews, case studies and interdisciplinary
+        work from researchers, academics, doctoral scholars and industry
+        professionals.
+      </p>
+      <a class="btn pri" href="#cfp">Submit research paper</a>
+    </div>
+    <div
+      class="cfp-mic on"
+      id="micStage"
+      role="button"
+      tabindex="0"
+      aria-pressed="true"
+      aria-label="Vintage microphone. Press to switch it on or off"
+    >
+      <span class="mic-waves" aria-hidden="true"><i></i><i></i><i></i></span
+      ><canvas id="micCanvas"></canvas
+      ><span class="mic-tag"><b></b>On air · Call for papers</span>
+    </div>
+  </div>
+  <div class="wrap cfp-grid">
+    <div class="cfp-side">
+      <div class="cfp-next" id="cfpNext" aria-live="polite"></div>
+      <div class="cfp-card">
+        <h4>What you can submit</h4>
+        <ul class="cfp-types">
+          <li>
+            <b>Original research</b
+            ><span>New findings, methods and experiments</span>
+          </li>
+          <li>
+            <b>Review papers</b
+            ><span>Surveys and critical syntheses of a field</span>
+          </li>
+          <li>
+            <b>Technical case studies</b
+            ><span>Applied work from industry and practice</span>
+          </li>
+          <li>
+            <b>Interdisciplinary research</b
+            ><span>Work that crosses domains and themes</span>
+          </li>
+          <li>
+            <b>Emerging technologies</b
+            ><span>Early-stage ideas and prototypes</span>
+          </li>
+        </ul>
+      </div>
+      <div class="cfp-card">
+        <h4>How review works</h4>
+        <ol class="cfp-steps">
+          <li><b>Submit</b><span>Abstract, then full paper</span></li>
+          <li>
+            <b>Peer review</b><span>Reviewed by the programme committee</span>
+          </li>
+          <li><b>Decision</b><span>Acceptance notification by email</span></li>
+          <li>
+            <b>Camera-ready</b><span>Final version for the proceedings</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <div class="cfp-main">
+      <h3 class="cfp-h3">Important dates</h3>
+      <ol class="tl" id="tl"></ol>
+    </div>
+  </div>
+</section>
+      <section id="speakers">
+  <div class="wrap">
+    <div class="spk-layout">
+      <div class="spk-head">
+        <p class="spk-eyebrow">Keynote speakers</p>
+        <h2>Voices advancing research.</h2>
+        <p class="spk-lead">
+          Distinguished researchers, professors and scientific leaders will
+          share their perspectives on the discoveries transforming our world.
+        </p>
+        <dl class="spk-facts">
+          <div>
+            <dt>03</dt>
+            <dd>Keynote sessions</dd>
+          </div>
+          <div>
+            <dt>18–20</dt>
+            <dd>March 2027 · Bengaluru</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="spk">
+        <figure>
+          <span class="no">01</span>
+          <div class="body">
+            <span class="tag">Keynote</span
+            ><small>Artificial Intelligence</small>
+            <h3>Professor, Artificial Intelligence</h3>
+            <p class="tbd">Speaker to be announced</p>
+            <a href="#speakers"
+              >View profile <span aria-hidden="true">→</span></a
+            >
+          </div>
+          <div class="art" data-scene="ai">
+            <svg
+              viewBox="0 0 400 320"
+              preserveAspectRatio="xMidYMid slice"
+              aria-hidden="true"
+            >
+              <g
+                stroke="#ebf6f6"
+                stroke-opacity=".35"
+                stroke-width="1.2"
+                fill="none"
+              >
+                <path
+                  d="M70 220 130 120 220 170 300 90 340 200 220 170 200 250 70 220 200 250 340 200"
+                />
+                <path d="M130 120 300 90M130 120 90 60M300 90 330 40" />
+              </g>
+              <g fill="#ebf6f6">
+                <circle cx="70" cy="220" r="5" />
+                <circle cx="130" cy="120" r="7" />
+                <circle cx="300" cy="90" r="6" />
+                <circle cx="340" cy="200" r="5" />
+                <circle cx="200" cy="250" r="6" />
+                <circle cx="90" cy="60" r="4" />
+                <circle cx="330" cy="40" r="4" />
+              </g>
+              <circle cx="220" cy="170" r="11" fill="#f2b33d" />
+              <circle
+                cx="220"
+                cy="170"
+                r="24"
+                fill="none"
+                stroke="#f2b33d"
+                stroke-opacity=".5"
+              />
+              <circle
+                cx="220"
+                cy="170"
+                r="42"
+                fill="none"
+                stroke="#f2b33d"
+                stroke-opacity=".22"
+              />
+            </svg>
+          </div>
+        </figure>
+        <figure>
+          <span class="no">02</span>
+          <div class="body">
+            <span class="tag">Keynote</span><small>Climate Research</small>
+            <h3>Director, Climate Research</h3>
+            <p class="tbd">Speaker to be announced</p>
+            <a href="#speakers"
+              >View profile <span aria-hidden="true">→</span></a
+            >
+          </div>
+          <div class="art" data-scene="climate">
+            <svg
+              viewBox="0 0 400 320"
+              preserveAspectRatio="xMidYMid slice"
+              aria-hidden="true"
+            >
+              <g fill="none" stroke="#ebf6f6" stroke-width="1.2">
+                <path
+                  stroke-opacity=".12"
+                  d="M-10 80C80 40 150 110 230 70S350 40 420 90"
+                />
+                <path
+                  stroke-opacity=".2"
+                  d="M-10 120C80 80 150 150 230 110S350 80 420 130"
+                />
+                <path
+                  stroke-opacity=".3"
+                  d="M-10 160C80 120 150 190 230 150S350 120 420 170"
+                />
+                <path
+                  stroke-opacity=".42"
+                  d="M-10 200C80 160 150 230 230 190S350 160 420 210"
+                />
+                <path
+                  stroke-opacity=".55"
+                  d="M-10 240C80 200 150 270 230 230S350 200 420 250"
+                />
+                <path
+                  stroke-opacity=".7"
+                  d="M-10 280C80 240 150 310 230 270S350 240 420 290"
+                />
+              </g>
+              <circle cx="290" cy="82" r="30" fill="#f2b33d" />
+              <circle
+                cx="290"
+                cy="82"
+                r="48"
+                fill="none"
+                stroke="#f2b33d"
+                stroke-opacity=".35"
+              />
+            </svg>
+          </div>
+        </figure>
+        <figure>
+          <span class="no">03</span>
+          <div class="body">
+            <span class="tag">Keynote</span><small>Life Sciences</small>
+            <h3>Chair, Life Sciences</h3>
+            <p class="tbd">Speaker to be announced</p>
+            <a href="#speakers"
+              >View profile <span aria-hidden="true">→</span></a
+            >
+          </div>
+          <div class="art" data-scene="life">
+            <svg
+              viewBox="0 0 400 320"
+              preserveAspectRatio="xMidYMid slice"
+              aria-hidden="true"
+            >
+              <g fill="none" stroke-width="2">
+                <path
+                  stroke="#ebf6f6"
+                  stroke-opacity=".75"
+                  d="M40 60C120 60 120 160 200 160S280 260 360 260"
+                />
+                <path
+                  stroke="#f2b33d"
+                  d="M40 260C120 260 120 160 200 160S280 60 360 60"
+                />
+              </g>
+              <g stroke="#ebf6f6" stroke-opacity=".3" stroke-width="1.2">
+                <path
+                  d="M70 70V250M100 78V242M130 100V220M160 132V188M240 132V188M270 100V220M300 78V242M330 70V250"
+                />
+              </g>
+              <g fill="#ebf6f6">
+                <circle cx="70" cy="62" r="4" />
+                <circle cx="130" cy="100" r="4" />
+                <circle cx="270" cy="220" r="4" />
+                <circle cx="330" cy="260" r="4" />
+              </g>
+              <g fill="#f2b33d">
+                <circle cx="70" cy="258" r="4" />
+                <circle cx="130" cy="220" r="4" />
+                <circle cx="270" cy="100" r="4" />
+                <circle cx="330" cy="62" r="4" />
+              </g>
+            </svg>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+      <section id="programme">
+  <div class="wrap">
+    <h2>Three days of ideas, research and discovery.</h2>
+    <div class="prog">
+      <div class="dtabs" role="tablist" aria-label="Programme days">
+        <button
+          type="button"
+          role="tab"
+          id="td1"
+          aria-controls="pd1"
+          aria-selected="true"
+          tabindex="0"
+        >
+          <span class="dn">18</span><span class="dm">March <i>·</i> Day 1</span
+          ><span class="dt">Opening and global perspectives</span
+          ><span class="dc">5 sessions</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="td2"
+          aria-controls="pd2"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <span class="dn">19</span><span class="dm">March <i>·</i> Day 2</span
+          ><span class="dt">Research and innovation</span
+          ><span class="dc">4 sessions</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="td3"
+          aria-controls="pd3"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <span class="dn">20</span><span class="dm">March <i>·</i> Day 3</span
+          ><span class="dt">Collaboration and recognition</span
+          ><span class="dc">4 sessions</span>
+        </button>
+      </div>
+      <div class="dpanels">
+        <div class="dpanel" role="tabpanel" id="pd1" aria-labelledby="td1">
+          <p class="dhead">
+            <b>Day 1</b> · 18 March 2027 · Opening and global perspectives
+          </p>
+          <ol class="slots">
+            <li style="--k: 0">
+              <time>09:00</time>
+              <div>
+                <h4>Registration and welcome</h4>
+                <span class="chip">Arrival</span>
+              </div>
+            </li>
+            <li class="hl" style="--k: 1">
+              <time>10:00</time>
+              <div>
+                <h4>Inaugural ceremony</h4>
+                <span class="chip">Plenary</span>
+              </div>
+            </li>
+            <li class="hl" style="--k: 2">
+              <time>11:00</time>
+              <div>
+                <h4>Opening keynote</h4>
+                <span class="chip">Keynote</span>
+              </div>
+            </li>
+            <li style="--k: 3">
+              <time>13:30</time>
+              <div>
+                <h4>Research paper sessions</h4>
+                <span class="chip">Papers</span>
+              </div>
+            </li>
+            <li style="--k: 4">
+              <time>16:00</time>
+              <div>
+                <h4>Panel discussion</h4>
+                <span class="chip">Panel</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div
+          class="dpanel"
+          role="tabpanel"
+          id="pd2"
+          aria-labelledby="td2"
+          data-off
+        >
+          <p class="dhead">
+            <b>Day 2</b> · 19 March 2027 · Research and innovation
+          </p>
+          <ol class="slots">
+            <li style="--k: 0">
+              <time>09:30</time>
+              <div>
+                <h4>Technical sessions</h4>
+                <span class="chip">Papers</span>
+              </div>
+            </li>
+            <li style="--k: 1">
+              <time>11:30</time>
+              <div>
+                <h4>Parallel paper presentations</h4>
+                <span class="chip">Papers</span>
+              </div>
+            </li>
+            <li style="--k: 2">
+              <time>14:00</time>
+              <div>
+                <h4>Industry research forum</h4>
+                <span class="chip">Industry</span>
+              </div>
+            </li>
+            <li style="--k: 3">
+              <time>16:00</time>
+              <div>
+                <h4>Interactive workshops</h4>
+                <span class="chip">Workshop</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div
+          class="dpanel"
+          role="tabpanel"
+          id="pd3"
+          aria-labelledby="td3"
+          data-off
+        >
+          <p class="dhead">
+            <b>Day 3</b> · 20 March 2027 · Collaboration and recognition
+          </p>
+          <ol class="slots">
+            <li style="--k: 0">
+              <time>09:30</time>
+              <div>
+                <h4>Emerging research showcase</h4>
+                <span class="chip">Showcase</span>
+              </div>
+            </li>
+            <li style="--k: 1">
+              <time>11:30</time>
+              <div>
+                <h4>Doctoral research forum</h4>
+                <span class="chip">Doctoral</span>
+              </div>
+            </li>
+            <li style="--k: 2">
+              <time>14:00</time>
+              <div>
+                <h4>Best paper presentations</h4>
+                <span class="chip">Papers</span>
+              </div>
+            </li>
+            <li class="hl" style="--k: 3">
+              <time>16:00</time>
+              <div>
+                <h4>Awards and closing ceremony</h4>
+                <span class="chip">Ceremony</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+      <section id="publications" class="pub">
+  <div class="pubtrack">
+    <div class="pubpin">
+      <div class="wrap">
+        <div class="pubgrid">
+          <div class="pubcopy">
+            <h2>Research beyond the conference.</h2>
+            <p style="margin-top: 20px">
+              Selected papers will be considered for conference proceedings and
+              associated academic publication channels, subject to peer review,
+              acceptance and applicable publication policies.
+            </p>
+            <div
+              class="pubtabs"
+              role="tablist"
+              aria-label="Publication channels"
+            >
+              <button
+                type="button"
+                role="tab"
+                id="pt1"
+                aria-controls="pubStage"
+                aria-selected="true"
+                tabindex="0"
+                data-t="Conference proceedings"
+                style="--k: 0"
+              >
+                <span class="pn">01</span
+                ><span class="pt"
+                  ><b>Conference proceedings</b
+                  ><small
+                    >Selected papers are gathered into a single Word
+                    file.</small
+                  ></span
+                ><i class="pbar"></i>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="pt2"
+                aria-controls="pubStage"
+                aria-selected="false"
+                tabindex="-1"
+                data-t="Selected research papers"
+                style="--k: 1"
+              >
+                <span class="pn">02</span
+                ><span class="pt"
+                  ><b>Selected research papers</b
+                  ><small
+                    >Standout work considered for associated academic
+                    channels.</small
+                  ></span
+                ><i class="pbar"></i>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="pt3"
+                aria-controls="pubStage"
+                aria-selected="false"
+                tabindex="-1"
+                data-t="Publication partners"
+                style="--k: 2"
+              >
+                <span class="pn">03</span
+                ><span class="pt"
+                  ><b>Publication partners</b
+                  ><small
+                    >Associated publication channels, subject to peer
+                    review.</small
+                  ></span
+                ><i class="pbar"></i>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="pt4"
+                aria-controls="pubStage"
+                aria-selected="false"
+                tabindex="-1"
+                data-t="Digital research archive"
+                style="--k: 3"
+              >
+                <span class="pn">04</span
+                ><span class="pt"
+                  ><b>Digital research archive</b
+                  ><small
+                    >Accepted papers kept discoverable in a digital
+                    archive.</small
+                  ></span
+                ><i class="pbar"></i>
+              </button>
+            </div>
+            <a class="btn sec" href="#publications"
+              >Explore publication guidelines</a
+            >
+          </div>
+          <div
+            class="pubstage"
+            id="pubStage"
+            role="tabpanel"
+            aria-label="Interactive 3D scene of research papers"
+          >
+            <canvas id="pubCanvas"></canvas>
+            <div class="pubcap" aria-live="off">
+              <b>01</b><span>Conference proceedings</span><em></em>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pubhint" aria-hidden="true">Scroll</div>
+    </div>
+  </div>
+</section>
+      <section id="reg" class="regx">
+  <div class="wrap">
+    <div class="rghead">
+      <span class="rgey">Delegate passes</span>
+      <h2>Be part of the research community.</h2>
+      <p>
+        Pick the pass that fits you. Every delegate gets the same access to
+        talks, posters and the proceedings.
+      </p>
+    </div>
+    <div class="badges" role="radiogroup" aria-label="Delegate type">
+      <button
+        type="button"
+        role="radio"
+        aria-checked="true"
+        class="badge"
+        style="--i: 0; --r: -3deg"
+        data-l="a student"
+      >
+        <i class="slot"></i><span class="bno">01</span
+        ><span class="bk">Pass</span>
+        <h3>Student</h3>
+        <p>Undergraduate and postgraduate students</p>
+        <span class="bcode"></span><em>Symposium 2027 · Bengaluru</em>
+      </button>
+      <button
+        type="button"
+        role="radio"
+        aria-checked="false"
+        class="badge"
+        style="--i: 1; --r: 2deg"
+        data-l="a research scholar"
+      >
+        <i class="slot"></i><span class="bno">02</span
+        ><span class="bk">Pass</span>
+        <h3>Research scholar</h3>
+        <p>PhD candidates and research fellows</p>
+        <span class="bcode"></span><em>Symposium 2027 · Bengaluru</em>
+      </button>
+      <button
+        type="button"
+        role="radio"
+        aria-checked="false"
+        class="badge"
+        style="--i: 2; --r: -1.5deg"
+        data-l="an academic"
+      >
+        <i class="slot"></i><span class="bno">03</span
+        ><span class="bk">Pass</span>
+        <h3>Academic</h3>
+        <p>Faculty and university researchers</p>
+        <span class="bcode"></span><em>Symposium 2027 · Bengaluru</em>
+      </button>
+      <button
+        type="button"
+        role="radio"
+        aria-checked="false"
+        class="badge"
+        style="--i: 3; --r: 3deg"
+        data-l="an industry delegate"
+      >
+        <i class="slot"></i><span class="bno">04</span
+        ><span class="bk">Pass</span>
+        <h3>Industry</h3>
+        <p>Professionals and research organisations</p>
+        <span class="bcode"></span><em>Symposium 2027 · Bengaluru</em>
+      </button>
+      <button
+        type="button"
+        role="radio"
+        aria-checked="false"
+        class="badge"
+        style="--i: 4; --r: -2deg"
+        data-l="an international delegate"
+      >
+        <i class="slot"></i><span class="bno">05</span
+        ><span class="bk">Pass</span>
+        <h3>International</h3>
+        <p>Overseas delegates</p>
+        <span class="bcode"></span><em>Symposium 2027 · Bengaluru</em>
+      </button>
+    </div>
+    <a class="btn pri" id="regBtn" href="#reg">Register as a student</a>
+  </div>
+  <script>
+    (function () {
+      var bs = [].slice.call(document.querySelectorAll(".badge")),
+        b = document.getElementById("regBtn");
+      bs.forEach(function (x, i) {
+        x.tabIndex = i ? -1 : 0;
+        x.addEventListener("click", function () {
+          bs.forEach(function (y) {
+            y.setAttribute("aria-checked", y === x);
+            y.tabIndex = y === x ? 0 : -1;
+          });
+          b.textContent = "Register as " + x.getAttribute("data-l");
+          b.classList.remove("pop");
+          void b.offsetWidth;
+          b.classList.add("pop");
+        });
+        x.addEventListener("keydown", function (e) {
+          var j =
+            e.key === "ArrowRight" || e.key === "ArrowDown"
+              ? 1
+              : e.key === "ArrowLeft" || e.key === "ArrowUp"
+                ? -1
+                : 0;
+          if (j) {
+            e.preventDefault();
+            var n = bs[(i + j + bs.length) % bs.length];
+            n.focus();
+            n.click();
+          }
+        });
+      });
+      var sec = document.getElementById("reg");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(
+          function (es) {
+            if (es[0].isIntersecting) {
+              sec.classList.add("in");
+              io.disconnect();
+            }
+          },
+          { threshold: 0.25 },
+        );
+        io.observe(sec);
+      } else sec.classList.add("in");
+    })();
+  </script>
+</section>
+      <section id="venue" class="venx">
+  <div class="wrap venue">
+    <div class="vcopy">
+      <h2>Bengaluru: where innovation meets collaboration.</h2>
+      <p style="margin-top: 20px">
+        International Research &amp; Innovation Conference, Bengaluru,
+        Karnataka, India
+      </p>
+      <div class="vchips">
+        <span>18–20 March 2027</span><span>Bengaluru, Karnataka</span>
+      </div>
+      <div class="vblr" aria-hidden="true">BLR</div>
+    </div>
+    <ol class="route" aria-label="Your journey to the symposium">
+      <li>
+        <small>Stop 01 · Arrive</small><b>Kempegowda International Airport</b>
+        <p>Land in Bengaluru and begin your journey.</p>
+      </li>
+      <li>
+        <small>Stop 02 · Ride</small><b>Namma Metro</b>
+        <p>Metro connections into the city.</p>
+      </li>
+      <li>
+        <small>Stop 03 · Stay</small><b>Partner hotels</b>
+        <p>Partner hotel rates for delegates.</p>
+      </li>
+      <li class="end">
+        <small>Final stop · Gather</small><b>The symposium venue</b>
+        <p>Auditoria, workshop rooms, poster hall and refreshment areas.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+      <section id="partners" class="ptx">
+  <div class="wrap">
+    <h2>Advancing knowledge together.</h2>
+    <div class="pnet" role="list" aria-label="Partner network">
+      <svg
+        class="plines"
+        viewBox="0 0 1000 360"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <g
+          fill="none"
+          stroke="#0f766e"
+          stroke-width="1.6"
+          stroke-dasharray="6 7"
+          vector-effect="non-scaling-stroke"
+        >
+          <path d="M500 180Q300 90 100 108" />
+          <path d="M500 180Q340 270 280 288" />
+          <path d="M500 180Q500 100 500 36" />
+          <path d="M500 180Q660 270 720 288" />
+          <path d="M500 180Q700 90 900 108" />
+        </g>
+      </svg>
+      <div class="pcore" aria-hidden="true">
+        <span>Symposium<br />2027</span>
+      </div>
+      <div class="pnode" role="listitem" style="--x: 10%; --y: 30%; --d: 0s">
+        <i>01</i>Academic partners
+      </div>
+      <div class="pnode" role="listitem" style="--x: 28%; --y: 80%; --d: -1.2s">
+        <i>02</i>Institutional partners
+      </div>
+      <div class="pnode" role="listitem" style="--x: 50%; --y: 10%; --d: -2.4s">
+        <i>03</i>Research organisations
+      </div>
+      <div class="pnode" role="listitem" style="--x: 72%; --y: 80%; --d: -3.6s">
+        <i>04</i>Industry sponsors
+      </div>
+      <div class="pnode" role="listitem" style="--x: 90%; --y: 30%; --d: -4.8s">
+        <i>05</i>Media partners
+      </div>
+    </div>
+  </div>
+</section>
+    </main>
+    <footer class="fx">
+  <div class="fmarq" aria-hidden="true">
+    <div class="ftrack">
+      <span>Research</span><i>✦</i><span>Collaborate</span><i>✦</i
+      ><span>Discover</span><i>✦</i><span>Bengaluru 2027</span><i>✦</i
+      ><span>Research</span><i>✦</i><span>Collaborate</span><i>✦</i
+      ><span>Discover</span><i>✦</i><span>Bengaluru 2027</span><i>✦</i
+      ><span>Research</span><i>✦</i><span>Collaborate</span><i>✦</i
+      ><span>Discover</span><i>✦</i><span>Bengaluru 2027</span><i>✦</i
+      ><span>Research</span><i>✦</i><span>Collaborate</span><i>✦</i
+      ><span>Discover</span><i>✦</i><span>Bengaluru 2027</span><i>✦</i>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="ftop">
+      <div class="fcta">
+        <small>See you in Bengaluru</small><b>18–20 March 2027</b
+        ><a class="btn" href="#cfp">Submit Your Paper</a>
+      </div>
+      <div class="flinks" role="navigation" aria-label="Footer">
+        <div>
+          <h3>Conference</h3>
+          <a href="#about">About the conference</a
+          ><a href="#programme">Programme</a><a href="#speakers">Speakers</a>
+        </div>
+        <div>
+          <h3>Take part</h3>
+          <a href="#cfp">Call for papers</a><a href="#reg">Registration</a
+          ><a href="#publications">Publications</a>
+        </div>
+        <div>
+          <h3>Info</h3>
+          <a href="#venue">Contact</a><a href="#venue">Privacy policy</a>
+        </div>
+      </div>
+      <a class="ftopbtn" href="#hero" aria-label="Back to top">&uarr;</a>
+    </div>
+    <div class="fword" aria-hidden="true">SYMPOSIUM <span>2027</span></div>
+    <div class="fbase">
+      <span>Research. Collaborate. Discover.</span
+      ><span>LinkedIn · X · YouTube</span><span>&copy; 2027 Symposium</span>
+    </div>
+  </div>
+</footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/core/lifecycle.js"></script>
+    <script src="js/core/renderer.js"></script>
+    <script src="js/core/scene.js"></script>
+    <script src="js/core/camera.js"></script>
+    <script src="js/scroll/scroll-engine.js"></script>
+    <script src="js/hero/paper-generator.js"></script>
+    <script src="js/hero/paper-materials.js"></script>
+    <script src="js/hero/paper-globe.js"></script>
+    <script src="js/hero/orbit-system.js"></script>
+    <script src="js/hero/hero-controller.js"></script>
+    <script src="js/timer/countdown.js"></script>
+    <script src="js/timer/live-feed.js"></script>
+    <script src="js/scroll/timeline.js"></script>
+    <script src="js/ui/themes.js"></script>
+    <script src="js/ui/reveal.js"></script>
+    <script src="js/ui/tabs.js"></script>
+    <script src="js/ui/publications.js"></script>
+    <script src="js/ui/mic.js"></script>
+    <script src="js/ui/speakers.js"></script>
+    <script src="js/ui/hero-text.js"></script>
+    <script src="js/ui/scrub.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+<section id="reg" class="regx">
+  <div class="wrap">
+    <div class="rghead">
+      <span class="rgey">Delegate passes</span>
+      <h2>Be part of the research community.</h2>
+      <p>
+        Pick the pass that fits you. Every delegate gets the same access to
+        talks, posters and the proceedings.
+      </p>
+    </div>
+    <div class="badges" role="radiogroup" aria-label="Delegate type">
+      <button
+        type="button"
+        role="radio"
+        aria-checked="true"
+        class="badge"
+        style="--i: 0; --r: -3deg"
+        data-l="a student"
+      >
+        <i class="slot"></i><span class="bno">01</span
+        ><span class="bk">Pass</span>
+        <h3>Student</h3>
+        <p>Undergraduate and postgraduate students</p>
+        <span class="bcode"></span><em>Symposium 2027 · Bengaluru</em>
+      </button>
+      <button
+        type="button"
+        role="radio"
+        aria-checked="false"
+        class="badge"
+        style="--i: 1; --r: 2deg"
+        data-l="a research scholar"
+      >
+        <i class="slot"></i><span class="bno">02</span
+        ><span class="bk">Pass</span>
+        <h3>Research scholar</h3>
+        <p>PhD candidates and research fellows</p>
+        <span class="bcode"></span><em>Symposium 2027 · Bengaluru</em>
+      </button>
+      <button
+        type="button"
+        role="radio"
+        aria-checked="false"
+        class="badge"
+        style="--i: 2; --r: -1.5deg"
+        data-l="an academic"
+      >
+        <i class="slot"></i><span class="bno">03</span
+        ><span class="bk">Pass</span>
+        <h3>Academic</h3>
+        <p>Faculty and university researchers</p>
+        <span class="bcode"></span><em>Symposium 2027 · Bengaluru</em>
+      </button>
+      <button
+        type="button"
+        role="radio"
+        aria-checked="false"
+        class="badge"
+        style="--i: 3; --r: 3deg"
+        data-l="an industry delegate"
+      >
+        <i class="slot"></i><span class="bno">04</span
+        ><span class="bk">Pass</span>
+        <h3>Industry</h3>
+        <p>Professionals and research organisations</p>
+        <span class="bcode"></span><em>Symposium 2027 · Bengaluru</em>
+      </button>
+      <button
+        type="button"
+        role="radio"
+        aria-checked="false"
+        class="badge"
+        style="--i: 4; --r: -2deg"
+        data-l="an international delegate"
+      >
+        <i class="slot"></i><span class="bno">05</span
+        ><span class="bk">Pass</span>
+        <h3>International</h3>
+        <p>Overseas delegates</p>
+        <span class="bcode"></span><em>Symposium 2027 · Bengaluru</em>
+      </button>
+    </div>
+    <a class="btn pri" id="regBtn" href="#reg">Register as a student</a>
+  </div>
+  <script>
+    (function () {
+      var bs = [].slice.call(document.querySelectorAll(".badge")),
+        b = document.getElementById("regBtn");
+      bs.forEach(function (x, i) {
+        x.tabIndex = i ? -1 : 0;
+        x.addEventListener("click", function () {
+          bs.forEach(function (y) {
+            y.setAttribute("aria-checked", y === x);
+            y.tabIndex = y === x ? 0 : -1;
+          });
+          b.textContent = "Register as " + x.getAttribute("data-l");
+          b.classList.remove("pop");
+          void b.offsetWidth;
+          b.classList.add("pop");
+        });
+        x.addEventListener("keydown", function (e) {
+          var j =
+            e.key === "ArrowRight" || e.key === "ArrowDown"
+              ? 1
+              : e.key === "ArrowLeft" || e.key === "ArrowUp"
+                ? -1
+                : 0;
+          if (j) {
+            e.preventDefault();
+            var n = bs[(i + j + bs.length) % bs.length];
+            n.focus();
+            n.click();
+          }
+        });
+      });
+      var sec = document.getElementById("reg");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(
+          function (es) {
+            if (es[0].isIntersecting) {
+              sec.classList.add("in");
+              io.disconnect();
+            }
+          },
+          { threshold: 0.25 },
+        );
+        io.observe(sec);
+      } else sec.classList.add("in");
+    })();
+  </script>
+</section>

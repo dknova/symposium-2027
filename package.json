@@ -1,0 +1,16 @@
+{
+  "name": "symposium-2027",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite src",
+    "build": "python build.py && vite build src --outDir ../dist --emptyOutDir && xcopy src\\js dist\\js /E /I /Y && xcopy src\\css dist\\css /E /I /Y",
+    "preview": "vite preview --outDir dist"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8"
+  },
+  "dependencies": {
+    "vercel": "^66.6.0"
+  }
+}

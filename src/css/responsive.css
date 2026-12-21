@@ -1,0 +1,254 @@
+@media (max-width: 900px) {
+  nav ul {
+    display: none;
+  }
+  .cols,
+  .venue {
+    display: block;
+  }
+  .cols > .b {
+    margin-top: 24px;
+  }
+  .spk,
+  .grid4,
+  .reg,
+  .partners {
+    grid-template-columns: 1fr 1fr;
+  }
+  .map {
+    margin-top: 28px;
+  }
+}
+@media (max-width: 560px) {
+  .spk,
+  .grid4,
+  .reg,
+  .partners {
+    grid-template-columns: 1fr;
+  }
+  .count div {
+    padding: 10px 10px;
+    min-width: 0;
+    flex: 1;
+  }
+  .count b {
+    font-size: 26px;
+  }
+  section {
+    padding: 64px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media (max-width: 900px) {
+  .hero-grid {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 14px;
+    padding-top: 88px;
+  }
+  .hero-txt h1 {
+    font-size: clamp(38px, 11vw, 64px);
+  }
+  .meta {
+    writing-mode: horizontal-tb;
+    transform: none;
+    white-space: normal;
+  }
+  .meta span {
+    display: block;
+    margin: 0;
+  }
+  .intro {
+    margin: 0;
+    font-size: 16px;
+  }
+  .count {
+    align-self: flex-start;
+  }
+  .count b {
+    font-size: 30px;
+  }
+  .count div {
+    min-width: 0;
+    padding: 10px 14px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln > span,
+  .intro,
+  .cta,
+  .meta {
+    animation: none !important;
+    transform: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+  .meta {
+    transform: rotate(180deg) !important;
+  }
+  .count b.roll {
+    animation: none;
+  }
+  html.js h2 .hm > span,
+  html.js .x {
+    transform: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 900px) {
+  .ln:nth-child(2) > span {
+    padding-left: 0.45em;
+  }
+  .ln:nth-child(3) > span {
+    padding-left: 0.9em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln,
+  .hero-txt {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .hero-txt h1.split i {
+    animation: none !important;
+    transform: none !important;
+  }
+  html.js .lead .w {
+    opacity: 1;
+  }
+}
+
+/* Responsive hardening: fluid media, safe areas, touch targets, tablets, small phones, landscape */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  overflow-x: clip;
+}
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+.wrap {
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+h2 {
+  overflow-wrap: break-word;
+}
+.ftop .btn,
+.ftopbtn,
+.btn {
+  white-space: nowrap;
+}
+@media (max-width: 1180px) and (min-width: 901px) {
+  .wrap {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+}
+@media (max-width: 900px) and (min-width: 561px) {
+  .spk-layout {
+    gap: 32px;
+  }
+  section {
+    padding: 84px 0;
+  }
+}
+@media (pointer: coarse) {
+  .btn,
+  .nvbtn,
+  .tabs button,
+  .dtabs button,
+  .badge,
+  .ftopbtn {
+    min-height: 44px;
+  }
+  .flinks a,
+  .nvx ul li a {
+    display: inline-block;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
+@media (hover: none) {
+  .spk figure::before {
+    display: none;
+  }
+  .spk figure:hover {
+    color: inherit;
+    --nc: var(--ink);
+  }
+  .spk figure:hover small {
+    color: var(--accent);
+  }
+}
+@media (max-width: 380px) {
+  .wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .hero-txt h1 {
+    font-size: clamp(32px, 10.5vw, 44px);
+  }
+  .count div {
+    padding: 8px 6px;
+  }
+  .count b {
+    font-size: 22px;
+  }
+  .spk .no {
+    font-size: 44px;
+  }
+  .nvx .logo {
+    font-size: 15px;
+  }
+  .nvmark {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+  .nvpill {
+    height: 56px;
+    gap: 8px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero-grid {
+    padding-top: 76px;
+    gap: 10px;
+  }
+  .hero-txt h1 {
+    font-size: clamp(28px, 6vw, 40px);
+  }
+  .nvx ul {
+    max-height: calc(100svh - 96px);
+  }
+  section {
+    padding: 56px 0;
+  }
+}
+@media (min-width: 1700px) {
+  .wrap {
+    max-width: 1360px;
+  }
+}
+@media (max-width: 900px) {
+  html.js .themes .o-node.vis.on {
+    scale: 1;
+  }
+  .o-node {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,128 @@
+<nav aria-label="Main" class="nvx">
+  <div class="nvpill">
+    <a class="logo" href="#hero"
+      ><span class="nvmark" aria-hidden="true">S</span
+      ><span>Symposium <b>2027</b></span></a
+    >
+    <ul id="nvList">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#themes">Themes</a></li>
+      <li><a href="#speakers">Speakers</a></li>
+      <li><a href="#cfp">Call for Papers</a></li>
+      <li><a href="#programme">Programme</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#venue">Venue</a></li>
+      <li class="nvmc"><a href="#cfp">Submit Your Paper</a></li>
+      <i class="nvglow" aria-hidden="true"></i>
+    </ul>
+    <a class="btn pri nvcta" href="#cfp">Submit Your Paper</a>
+    <button
+      type="button"
+      class="nvbtn"
+      aria-expanded="false"
+      aria-controls="nvList"
+      aria-label="Menu"
+    >
+      <span></span><span></span>
+    </button>
+    <span class="nvprog" aria-hidden="true"><i></i></span>
+  </div>
+  <script>
+    (function () {
+      var nav = document.querySelector(".nvx");
+      if (!nav) return;
+      var ul = nav.querySelector("ul"),
+        g = nav.querySelector(".nvglow"),
+        btn = nav.querySelector(".nvbtn"),
+        links = [].slice.call(ul.querySelectorAll("li:not(.nvmc) a")),
+        ids = links.map(function (a) {
+          return a.getAttribute("href").slice(1);
+        }),
+        act = -1,
+        tk = 0;
+      function place(a) {
+        if (getComputedStyle(g).display === "none") return;
+        g.style.opacity = 1;
+        g.style.left = a.offsetLeft + "px";
+        g.style.width = a.offsetWidth + "px";
+        links.forEach(function (l) {
+          l.classList.toggle("hl", l === a);
+        });
+      }
+      function rest() {
+        if (act >= 0) place(links[act]);
+        else {
+          g.style.opacity = 0;
+          links.forEach(function (l) {
+            l.classList.remove("hl");
+          });
+        }
+      }
+      function spy() {
+        tk = 0;
+        var y = innerHeight * 0.4,
+          k = -1;
+        ids.forEach(function (id, i) {
+          var e = document.getElementById(id);
+          if (e && e.getBoundingClientRect().top <= y) k = i;
+        });
+        if (k !== act) {
+          act = k;
+          links.forEach(function (l, i) {
+            l.classList.toggle("on", i === k);
+            if (i === k) l.setAttribute("aria-current", "true");
+            else l.removeAttribute("aria-current");
+          });
+          rest();
+        }
+        var h = document.documentElement.scrollHeight - innerHeight;
+        nav.style.setProperty("--p", h > 0 ? Math.min(1, scrollY / h) : 0);
+      }
+      function onS() {
+        if (!tk) tk = requestAnimationFrame(spy);
+      }
+      addEventListener("scroll", onS, { passive: true });
+      addEventListener("resize", function () {
+        rest();
+        onS();
+      });
+      links.forEach(function (l) {
+        l.addEventListener("mouseenter", function () {
+          place(l);
+        });
+        l.addEventListener("focus", function () {
+          place(l);
+        });
+        l.addEventListener("click", function () {
+          nav.classList.remove("open");
+          btn.setAttribute("aria-expanded", "false");
+        });
+      });
+      ul.addEventListener("mouseleave", rest);
+      ul.addEventListener("focusout", rest);
+      btn.addEventListener("click", function () {
+        var o = nav.classList.toggle("open");
+        btn.setAttribute("aria-expanded", o);
+      });
+      ul.querySelector(".nvmc a").addEventListener("click", function () {
+        nav.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+      });
+      addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          nav.classList.remove("open");
+          btn.setAttribute("aria-expanded", "false");
+        }
+      });
+      spy();
+      addEventListener("DOMContentLoaded", onS);
+      addEventListener("load", function () {
+        rest();
+        onS();
+      });
+      if (document.fonts && document.fonts.ready)
+        document.fonts.ready.then(rest);
+    })();
+  </script>
+</nav>
