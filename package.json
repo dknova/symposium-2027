@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite src",
-    "build": "python build.py && vite build src --outDir ../dist --emptyOutDir && xcopy src\\js dist\\js /E /I /Y && xcopy src\\css dist\\css /E /I /Y",
+    "build": "node scripts/build.mjs",
     "preview": "vite preview --outDir dist"
   },
   "devDependencies": {
